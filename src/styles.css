@@ -16,6 +16,9 @@
       scroll-padding-top:100px}
       body{
         margin:0;
+        /* Every size in this file is in px, so I scale the whole page down 10% here
+           instead of editing each value. Change this one number to tune it. */
+        zoom:0.9;
         background:radial-gradient(ellipse at 90% 4%,#21113866,transparent 26%),#0c0915}
         a{
           color:inherit;
@@ -394,12 +397,17 @@
                                                                                                                                                                                 margin-bottom:10px}
                                                                                                                                                                                 .skills-heading p{
                                                                                                                                                                                   font-size:14px}
+                                                                                                                                                                                  /* Flex instead of grid so a short last row is centred and every card keeps the same width.
+                                                                                                                                                                                     --skill-cols sets how many cards fit per row; the media queries below change it. */
                                                                                                                                                                                   .skills-grid{
-                                                                                                                                                                                    display:grid;
-                                                                                                                                                                                    grid-template-columns:repeat(3,1fr);
+                                                                                                                                                                                    --skill-cols:4;
+                                                                                                                                                                                    display:flex;
+                                                                                                                                                                                    flex-wrap:wrap;
+                                                                                                                                                                                    justify-content:center;
                                                                                                                                                                                     gap:26px;
                                                                                                                                                                                     margin-top:30px}
                                                                                                                                                                                     .skills-grid>div{
+                                                                                                                                                                                      flex:0 0 calc((100% - (var(--skill-cols) - 1) * 26px) / var(--skill-cols));
                                                                                                                                                                                       padding:22px;
                                                                                                                                                                                       border:1px solid var(--border);
                                                                                                                                                                                       border-radius:7px}
@@ -518,7 +526,7 @@
                                                                                                                                                                                                                                                         .orbit-label,.section-note{
                                                                                                                                                                                                                                                           display:none}
                                                                                                                                                                                                                                                           .skills-grid{
-                                                                                                                                                                                                                                                            grid-template-columns:repeat(2,1fr)}
+  --skill-cols:2}
                                                                                                                                                                                                                                                             .personal-grid{
                                                                                                                                                                                                                                                               gap:18px}
                                                                                                                                                                                                                                                               .journey-grid{
@@ -639,8 +647,8 @@
                                                                                                                                                                                                                                                                                                                                         .personal-grid img{
                                                                                                                                                                                                                                                                                                                                           aspect-ratio:1.8}
                                                                                                                                                                                                                                                                                                                                           .skills-grid{
-                                                                                                                                                                                                                                                                                                                                            grid-template-columns:1fr;
-                                                                                                                                                                                                                                                                                                                                            gap:14px}
+  --skill-cols:1;
+  gap:14px}
                                                                                                                                                                                                                                                                                                                                             .journey-grid{
                                                                                                                                                                                                                                                                                                                                               gap:20px}
                                                                                                                                                                                                                                                                                                                                               .contact{
